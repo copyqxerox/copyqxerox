@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>COPY Q</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!--Logo-->
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <!-- Poppins Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: black;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* ADDED ANIMATION */
+    @keyframes menuPop {
+      from {
+        transform: scale(0.85);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .menu-animate {
+      animation: menuPop 0.18s ease-out;
+    }
+
+    @keyframes menuPopOut {
+      from {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      to {
+        transform: scale(0.85);
+        opacity: 0;
+      }
+    }
+
+    .menu-close {
+      animation: menuPopOut 0.15s ease-in forwards;
+    }
+
+    /* Bottom sheet open animation */
+    .sheet-open {
+      transform: translateY(0) !important;
+    }
+
+    /* Neon glow for text */
+    .neon {
+      text-shadow: 0 0 8px gold, 0 0 20px gold;
+    }
+
+    /* icon menu animation */
+    .menu-item {
+      opacity: 0;
+      transform: translateY(10px) scale(0.95);
+      animation: popUp 0.25s ease forwards;
+    }
+
+    @keyframes popUp {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* stagger effect */
+    .menu-item:nth-child(1) {
+      animation-delay: 0.05s;
+    }
+
+    .menu-item:nth-child(2) {
+      animation-delay: 0.10s;
+    }
+
+    .menu-item:nth-child(3) {
+      animation-delay: 0.15s;
+    }
+
+    .menu-item:nth-child(4) {
+      animation-delay: 0.20s;
+    }
+
+    #serviceModal ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    #serviceModal ::-webkit-scrollbar-track {
+      background: #111;
+    }
+
+    #serviceModal ::-webkit-scrollbar-thumb {
+      background: gold;
+      border-radius: 20px;
+    }
+
+    .review-track {
+      display: flex;
+      gap: 24px;
+      width: max-content;
+      animation: reviewScroll 20s linear infinite;
+    }
+
+    @keyframes reviewScroll {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    .review-card {
+      background: linear-gradient(145deg,
+          rgba(24, 24, 27, 1),
+          rgba(39, 39, 42, 1));
+
+      border: 1px solid rgba(250, 204, 21, 0.2);
+
+      transition: all 0.3s ease;
+
+      position: relative;
+
+      overflow: hidden;
+    }
+
+    .review-card::before {
+      content: "";
+
+      position: absolute;
+
+      top: 0;
+      left: -100%;
+
+      width: 100%;
+      height: 100%;
+
+      background: linear-gradient(90deg,
+          transparent,
+          rgba(250, 204, 21, 0.15),
+          transparent);
+
+      transition: 0.8s;
+    }
+
+    .review-card:hover::before {
+      left: 100%;
+    }
+
+    .review-card:hover {
+      transform: translateY(-8px);
+
+      border-color: #facc15;
+
+      box-shadow:
+        0 0 15px rgba(250, 204, 21, 0.15),
+        0 0 30px rgba(250, 204, 21, 0.08);
+    }
+
+    .review-stars {
+      text-shadow:
+        0 0 8px gold,
+        0 0 16px gold;
+    }
+
+    .review-name {
+      letter-spacing: 1px;
+    }
+
+    .review-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Service Popup Animation */
+
+    @keyframes popupOpen {
+      from {
+        opacity: 0;
+        transform: scale(0.85) translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes popupClose {
+      from {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+
+      to {
+        opacity: 0;
+        transform: scale(0.85) translateY(30px);
+      }
+    }
+
+    .popup-open {
+      animation: popupOpen 0.25s ease-out forwards;
+    }
+
+    .popup-close {
+      animation: popupClose 0.2s ease-in forwards;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Overlay -->
+  <div id="overlay" onclick="closeMenu()"
+    class="hidden fixed inset-0 bg-black/40 backdrop-blur-md z-50 flex items-center justify-center">
+
+    <!-- Menu Box -->
+
+    <!-- Menu Items (Icon Based) -->
+    <div class="grid grid-cols-2 gap-4 mt-2 max-w-xl">
+
+      <a href="#home" onclick="closeMenu()" class="menu-item flex flex-col items-center justify-center py-8 rounded-2xl bg-zinc-900 text-gray-300
+    hover:bg-yellow-400 hover:text-black transition hover:shadow-[0_0_20px_gold]">
+
+        <i data-lucide="home" class="w-20 h-15"></i>
+        <span class="text-sm mt-2">Home</span>
+      </a>
+
+      <a href="#services" onclick="closeMenu()" class="menu-item flex flex-col items-center justify-center py-8 rounded-2xl bg-zinc-900 text-gray-300
+    hover:bg-yellow-400 hover:text-black transition hover:shadow-[0_0_20px_gold]">
+
+        <i data-lucide="layers" class="w-20 h-15"></i>
+        <span class="text-sm mt-2">Services</span>
+      </a>
+
+      <a href="#offers" onclick="closeMenu()" class="menu-item flex flex-col items-center justify-center py-8 rounded-2xl bg-zinc-900 text-gray-300
+hover:bg-yellow-400 hover:text-black transition hover:shadow-[0_0_20px_gold]">
+
+        <i data-lucide="package" class="w-20 h-15"></i>
+        <span class="text-sm mt-2">Bulk Offers</span>
+
+      </a>
+
+      <a href="#students" onclick="closeMenu()" class="menu-item flex flex-col items-center justify-center py-8 rounded-2xl bg-zinc-900 text-gray-300
+hover:bg-yellow-400 hover:text-black transition hover:shadow-[0_0_20px_gold]">
+
+        <i data-lucide="graduation-cap" class="w-20 h-15"></i>
+        <span class="text-sm mt-2">Students</span>
+
+      </a>
+
+      <a href="#upload" onclick="closeMenu()" class="menu-item flex flex-col items-center justify-center py-8 rounded-2xl bg-zinc-900 text-gray-300
+    hover:bg-yellow-400 hover:text-black transition hover:shadow-[0_0_20px_gold]">
+
+        <i data-lucide="upload-cloud" class="w-20 h-15"></i>
+        <span class="text-sm mt-2">Upload</span>
+      </a>
+
+
+
+      <a href="#contact" onclick="closeMenu()" class="menu-item flex flex-col items-center justify-center py-8 rounded-2xl bg-zinc-900 text-gray-300
+    hover:bg-yellow-400 hover:text-black transition hover:shadow-[0_0_20px_gold]">
+
+        <i data-lucide="phone" class="w-20 h-15"></i>
+        <span class="text-sm mt-2">Contact</span>
+      </a>
+
+
+
+    </div>
+
+  </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav
+    class="flex items-center justify-between px-5 py-7 border-b border-yellow-500/50 sticky top-0 bg-black z-50 backdrop-blur-md">
+
+    <h1 class="text-3xl font-black tracking-widest text-yellow-400">
+      COPY Q XEROX
+    </h1>
+
+    <div class="hidden md:flex gap-8 text-gray-300 font-medium">
+      <a href="#home" class="hover:text-yellow-400 transition">Home</a>
+      <a href="#services" class="hover:text-yellow-400 transition">Services</a>
+      <a href="#upload" class="hover:text-yellow-400 transition">Upload</a>
+      <a href="#contact" class="hover:text-yellow-400 transition">Contact</a>
+
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <button onclick="openMenu()" class="md:hidden text-yellow-400 text-3xl">
+      ☰
+    </button>
+
+  </nav>
+
+  <!-- Hero -->
+
+
+  <section id="home" class="flex flex-col items-center justify-center text-center px-6 py-32 relative overflow-hidden">
+
+    <div class="absolute w-[500px] h-[500px] bg-yellow-400/10 rounded-full blur-3xl"></div>
+
+    <img src="logo.png" alt="COPY Q Logo"
+      class="w-32 h-32 md:w-40 md:h-40 object-contain mb-8 drop-shadow-[0_0_25px_rgba(190,190,15,0.5)]" />
+
+    <h2 class="text-5xl md:text-7xl font-black leading-tight z-10">
+      FAST PRINTS
+      <br />
+      <span class="text-yellow-400">
+        SMART SERVICE
+      </span>
+    </h2>
+
+    <p class="mt-6 max-w-2xl text-gray-400 text-lg z-10">
+      Xerox • Color Print • Lamination • Online Services • And More
+    </p>
+
+    <div class="flex gap-4 mt-10 flex-wrap justify-center z-10">
+
+      <button onclick="document.getElementById('upload').scrollIntoView()"
+        class="bg-yellow-400 text-black px-8 py-4 rounded-2xl font-bold hover:scale-105 transition">
+        Upload Files
+      </button>
+
+      <button onclick="document.getElementById('services').scrollIntoView()"
+        class="border border-yellow-400 text-yellow-400 px-8 py-4 rounded-2xl font-bold hover:bg-yellow-400 hover:text-black transition">
+        View Services
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="px-6 md:px-16 py-20">
+
+    <div class="text-center mb-14">
+      <h3 class="text-4xl font-black text-yellow-400">
+        OUR SERVICES
+      </h3>
+
+      <p class="text-gray-400 mt-3">
+        Professional printing and digital solutions.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      <div
+        onclick="openService('Black & White Print','Fast and clear black & white document printing.',['A4 Printing','A5 Printing','A3 Printing','Legal Printing'])"
+        class="cursor-pointer bg-zinc-900 border border-yellow-500/20 rounded-3xl p-6 hover:border-yellow-400 hover:-translate-y-2 transition">
+
+        <div class="w-16 h-16 rounded-2xl bg-yellow-400/20 flex items-center justify-center text-yellow-400 mb-5">
+          <i data-lucide="file-text"></i>
+        </div>
+
+        <h4 class="text-xl font-bold">
+          Black & White Print
+        </h4>
+
+      </div>
+
+      <div
+        onclick="openService('Colour Print','High-quality colour printing with sharp text and vibrant colours.',['A4 Printing','A5 Printing','Legal Printing'])"
+        class="cursor-pointer bg-zinc-900 border border-yellow-500/20 rounded-3xl p-6 hover:border-yellow-400 hover:-translate-y-2 transition">
+
+        <div class="w-16 h-16 rounded-2xl bg-yellow-400/20 flex items-center justify-center text-yellow-400 mb-5">
+          <i data-lucide="file-text"></i>
+        </div>
+
+        <h4 class="text-xl font-bold">
+          Colour Print
+        </h4>
+
+      </div>
+
+      <div
+        onclick="openService('Photo Copy','Professional photo printing with excellent colour accuracy and clarity.',['4 x 6','A5 Size','A4 Size'])"
+        class="cursor-pointer bg-zinc-900 border border-yellow-500/20 rounded-3xl p-6 hover:border-yellow-400 hover:-translate-y-2 transition">
+
+        <div class="w-16 h-16 rounded-2xl bg-yellow-400/20 flex items-center justify-center text-yellow-400 mb-5">
+          <i data-lucide="file-text"></i>
+        </div>
+
+        <h4 class="text-xl font-bold">
+          Photo Copy
+        </h4>
+
+      </div>
+
+      <div
+        onclick="openService('Lamination','Protect your documents, certificates, ID cards, photos, and important papers with durable lamination for long-lasting safety.',['ID Size','Aadhaar Size ','A5 Size','A4 Size','A3 Size'])"
+        class="cursor-pointer bg-zinc-900 border border-yellow-500/20 rounded-3xl p-6 hover:border-yellow-400 hover:-translate-y-2 transition">
+
+        <div class="w-16 h-16 rounded-2xl bg-yellow-400/20 flex items-center justify-center text-yellow-400 mb-5">
+          <i data-lucide="file-text"></i>
+        </div>
+
+        <h4 class="text-xl font-bold">
+          Lamination
+        </h4>
+
+      </div>
+
+
+      <div
+        onclick="openService('Soft & Spiral Binding','Neat and professional binding for projects, reports, assignments, and office documents. Suitable for everyday use.',['A4 Size','A3 Size','A5 Size'])"
+        class="cursor-pointer bg-zinc-900 border border-yellow-500/20 rounded-3xl p-6 hover:border-yellow-400 hover:-translate-y-2 transition">
+
+        <div class="w-16 h-16 rounded-2xl bg-yellow-400/20 flex items-center justify-center text-yellow-400 mb-5">
+          <i data-lucide="file-text"></i>
+        </div>
+
+        <h4 class="text-xl font-bold">
+          Soft & Spiral Binding
+        </h4>
+
+      </div>
+
+      <div
+        onclick="openService('Passport Size Photo','Instant passport-size photos as per official standards. Suitable for passports, visas, applications, and ID cards.',[])"
+        class="cursor-pointer bg-zinc-900 border border-yellow-500/20 rounded-3xl p-6 hover:border-yellow-400 hover:-translate-y-2 transition">
+
+        <div class="w-16 h-16 rounded-2xl bg-yellow-400/20 flex items-center justify-center text-yellow-400 mb-5">
+          <i data-lucide="file-text"></i>
+        </div>
+
+        <h4 class="text-xl font-bold">
+          Passport Size Photo
+        </h4>
+
+      </div>
+
+      <div
+        onclick="openService('Scanning','High-resolution document and photo scanning. Convert physical documents into digital files quickly and securely.',['A4 Size','A3 Size','A5 Size'])"
+        class="cursor-pointer bg-zinc-900 border border-yellow-500/20 rounded-3xl p-6 hover:border-yellow-400 hover:-translate-y-2 transition">
+
+        <div class="w-16 h-16 rounded-2xl bg-yellow-400/20 flex items-center justify-center text-yellow-400 mb-5">
+          <i data-lucide="file-text"></i>
+        </div>
+
+        <h4 class="text-xl font-bold">
+          Scanning
+        </h4>
+
+      </div>
+
+      <div
+        onclick="openService('Online Services','Support for online applications, registrations, bill payments, government services, and other digital services.',['Aadhaar Services',
+          'PAN Card Services','Passport Services','Voter ID','Ration Card Services','Birth Certificate',
+          'Income Certificate','Community Certificate','Native Certificate','Legal Heir Certificate','OBC Certificate',
+          'Widow Certificate','Widow Pension','Old Age Pension','EB Name Transfer','Patta Name Transfer','Property Tax','Land Tax','Etc Etc Etc'],'service')"
+        class="cursor-pointer bg-zinc-900 border border-yellow-500/20 rounded-3xl p-6 hover:border-yellow-400 hover:-translate-y-2 transition">
+
+        <div class="w-16 h-16 rounded-2xl bg-yellow-400/20 flex items-center justify-center text-yellow-400 mb-5">
+          <i data-lucide="file-text"></i>
+        </div>
+
+        <h4 class="text-xl font-bold">
+          Online Services
+        </h4>
+
+      </div>
+
+  </section>
+
+  <div id="serviceModal" onclick="closeService()"
+    class="hidden fixed inset-0 bg-black/70 backdrop-blur-md z-[999] flex items-center justify-center">
+
+    <div id="serviceBox" onclick="event.stopPropagation()"
+      class="bg-zinc-900 rounded-3xl p-8 w-[90%] max-w-lg max-h-[80vh] overflow-y-auto border border-yellow-400/20">
+
+      <button onclick="closeService()"
+        class="sticky top-0 float-right bg-zinc-900 px-2 py-1 rounded-xl text-yellow-400 text-2xl z-50">
+        ✕
+      </button>
+
+      <h2 id="modalTitle" class="text-3xl font-bold text-yellow-400 mb-4">
+      </h2>
+
+      <p id="modalDesc" class="text-gray-300 text-lg mb-6">
+      </p>
+
+      <div id="modalPrice"></div>
+
+      <button onclick="document.getElementById('upload').scrollIntoView();closeService();"
+        class="mt-6 w-full bg-yellow-400 text-black py-3 rounded-2xl font-bold hover:scale-105 transition">
+
+        Order Now
+
+      </button>
+
+    </div>
+
+  </div>
+
+  </div>
+
+
+
+
+  <!-- Bulk Order Offers -->
+  <section id="offers" class="px-6 md:px-16 py-20">
+
+    <div class="text-center mb-12">
+      <h3 class="text-4xl font-black text-yellow-400">
+        BULK ORDER OFFERS
+      </h3>
+
+      <p class="text-gray-400 mt-3">
+        Special discounts for large quantity printing orders.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <!-- Offer 1 -->
+      <div
+        class="bg-zinc-900 border border-yellow-500/20 rounded-3xl p-8 text-center hover:border-yellow-400 transition">
+
+        <h4 class="text-2xl font-bold text-yellow-400">
+          100+ Pages
+        </h4>
+
+        <p class="text-gray-300 mt-4">
+          Get up to
+        </p>
+
+        <p class="text-4xl font-black text-white mt-2">
+          10% OFF
+        </p>
+
+      </div>
+
+      <!-- Offer 2 -->
+      <div
+        class="bg-zinc-900 border-2 border-yellow-400 rounded-3xl p-8 text-center scale-105 shadow-[0_0_25px_rgba(250,204,21,0.25)]">
+
+        <h4 class="text-2xl font-bold text-yellow-400">
+          500+ Pages
+        </h4>
+
+        <p class="text-gray-300 mt-4">
+          Get up to
+        </p>
+
+        <p class="text-4xl font-black text-white mt-2">
+          20% OFF
+        </p>
+
+        <div class="mt-4 inline-block bg-yellow-400 text-black px-4 py-1 rounded-full text-sm font-bold">
+          MOST POPULAR
+        </div>
+
+      </div>
+
+      <!-- Offers -->
+
+      <div
+        class="bg-zinc-900 border border-yellow-500/20 rounded-3xl p-8 text-center hover:border-yellow-400 transition">
+
+        <h4 class="text-2xl font-bold text-yellow-400">
+          1000+ Pages
+        </h4>
+
+        <p class="text-gray-300 mt-4">
+          Get up to
+        </p>
+
+        <p class="text-4xl font-black text-white mt-2">
+          30% OFF
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <div class="border-b border-yellow-500/20 my-4"></div>
+
+  <!--Students Special Offers-->
+
+  <section id="students" class="px-6 md:px-16 py-20 bg-zinc-950">
+
+    <div class="text-center mb-12">
+      <h3 class="text-4xl font-black text-yellow-400">
+        STUDENT SPECIAL OFFERS
+      </h3>
+
+      <p class="text-gray-400 mt-3">
+        Exclusive discounts for students and project prints.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <!-- Offer 1 -->
+      <div
+        class="bg-zinc-900 border border-yellow-500/20 rounded-3xl p-8 text-center hover:border-yellow-400 transition">
+
+        <div class="text-5xl mb-4">📚</div>
+
+        <h4 class="text-2xl font-bold text-yellow-400">
+          Project Printing
+        </h4>
+
+        <p class="text-gray-300 mt-4">
+          Special discount for school & college project prints.
+        </p>
+
+      </div>
+
+      <!-- Offer 2 -->
+      <div
+        class="bg-zinc-900 border-2 border-yellow-400 rounded-3xl p-8 text-center shadow-[0_0_25px_rgba(250,204,21,0.25)]">
+
+        <div class="text-5xl mb-4">🎓</div>
+
+        <h4 class="text-2xl font-bold text-yellow-400">
+          Record Notes
+        </h4>
+
+        <p class="text-gray-300 mt-4">
+          Fast printing and binding for practical records.
+        </p>
+
+        <div class="mt-4 inline-block bg-yellow-400 text-black px-4 py-1 rounded-full text-sm font-bold">
+          STUDENT FAVORITE
+        </div>
+
+      </div>
+
+      <!-- Offer 3 -->
+
+      <div
+        class="bg-zinc-900 border border-yellow-500/20 rounded-3xl p-8 text-center hover:border-yellow-400 transition">
+
+        <div class="text-5xl mb-4">📝</div>
+
+        <h4 class="text-2xl font-bold text-yellow-400">
+          Assignment Printing
+        </h4>
+
+        <p class="text-gray-300 mt-4">
+          Quick printouts for assignments, seminars and reports.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!--Why Choose Us-->
+
+  <div class="border-b border-yellow-500/20 my-4"></div>
+
+  <section id="why-us" class="px-6 md:px-16 py-20 bg-zinc-950">
+
+    <div class="text-center mb-12">
+
+      <h3 class="text-4xl font-black text-yellow-400">
+        WHY CHOOSE US?
+      </h3>
+
+      <p class="text-gray-400 mt-3">
+        Trusted printing and online service partner for students and professionals.
+      </p>
+
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <div
+        class="bg-zinc-900 border border-yellow-500/20 rounded-3xl p-8 text-center hover:border-yellow-400 transition">
+
+        <div class="text-5xl mb-4">⚡</div>
+
+        <h4 class="text-xl font-bold text-yellow-400">
+          Fast Service
+        </h4>
+
+        <p class="text-gray-300 mt-3">
+          Quick printing, scanning and online services with minimal waiting time.
+        </p>
+
+      </div>
+
+      <div
+        class="bg-zinc-900 border border-yellow-500/20 rounded-3xl p-8 text-center hover:border-yellow-400 transition">
+
+        <div class="text-5xl mb-4">🎯</div>
+
+        <h4 class="text-xl font-bold text-yellow-400">
+          Quality Printing
+        </h4>
+
+        <p class="text-gray-300 mt-3">
+          Sharp text, vibrant colours and professional finishing for every print.
+        </p>
+
+      </div>
+
+      <div
+        class="bg-zinc-900 border border-yellow-500/20 rounded-3xl p-8 text-center hover:border-yellow-400 transition">
+
+        <div class="text-5xl mb-4">💰</div>
+
+        <h4 class="text-xl font-bold text-yellow-400">
+          Affordable Pricing
+        </h4>
+
+        <p class="text-gray-300 mt-3">
+          Competitive rates with special discounts for bulk and student orders.
+        </p>
+
+      </div>
+
+      <div
+        class="bg-zinc-900 border border-yellow-500/20 rounded-3xl p-8 text-center hover:border-yellow-400 transition">
+
+        <div class="text-5xl mb-4">📱</div>
+
+        <h4 class="text-xl font-bold text-yellow-400">
+          Easy WhatsApp Ordering
+        </h4>
+
+        <p class="text-gray-300 mt-3">
+          Send your requirements directly through WhatsApp in just a few clicks.
+        </p>
+
+      </div>
+
+      <div
+        class="bg-zinc-900 border border-yellow-500/20 rounded-3xl p-8 text-center hover:border-yellow-400 transition">
+
+        <div class="text-5xl mb-4">🕒</div>
+
+        <h4 class="text-xl font-bold text-yellow-400">
+          Open Daily
+        </h4>
+
+        <p class="text-gray-300 mt-3">
+          Available every day to serve your printing and documentation needs.
+        </p>
+
+      </div>
+
+      <div
+        class="bg-zinc-900 border border-yellow-500/20 rounded-3xl p-8 text-center hover:border-yellow-400 transition">
+
+        <div class="text-5xl mb-4">🤝</div>
+
+        <h4 class="text-xl font-bold text-yellow-400">
+          Customer Support
+        </h4>
+
+        <p class="text-gray-300 mt-3">
+          Friendly assistance for online applications, forms and document services.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Upload -->
+
+  <section id="upload" class="px-6 md:px-16 py-20 bg-zinc-950 border-y border-yellow-500/10">
+
+    <div class="max-w-4xl mx-auto bg-zinc-900 rounded-3xl p-8 border border-yellow-500/20">
+
+      <h3 class="text-4xl font-black text-yellow-400 text-center mb-10">
+        UPLOAD YOUR FILES
+      </h3>
+
+      <div class="grid md:grid-cols-2 gap-6">
+
+        <div class="relative">
+          <i data-lucide="user" class="absolute left-4 top-4 text-yellow-400"></i>
+
+          <input type="text" id="name" placeholder="Your Name"
+            class="w-full bg-black border border-zinc-700 rounded-2xl pl-14 pr-5 py-4 outline-none focus:border-yellow-400" />
+        </div>
+
+        <div class="relative">
+          <i data-lucide="phone" class="absolute left-4 top-4 text-yellow-400"></i>
+
+          <input type="tel" id="phone" placeholder="Phone Number"
+            class="w-full bg-black border border-zinc-700 rounded-2xl pl-14 pr-5 py-4 outline-none focus:border-yellow-400" />
+        </div>
+
+        <div class="relative">
+          <i data-lucide="file-text" class="absolute left-4 top-4 text-yellow-400"></i>
+
+          <select id="service"
+            class="w-full bg-black border border-zinc-700 rounded-2xl pl-14 pr-5 py-4 outline-none focus:border-yellow-400 appearance-none">
+            <option>Black & White Print</option>
+            <option>Colour Print</option>
+            <option>Photo Copy</option>
+            <option>Lamination</option>
+            <option>Soft Binding</option>
+            <option>Spiral Binding</option>
+            <option>Passport Size Photo</option>
+            <option>Scanning</option>
+            <option>Typing (DTP)</option>
+            <option>Online Services</option>
+          </select>
+        </div>
+
+        <div class="relative">
+          <i data-lucide="files" class="absolute left-4 top-4 text-yellow-400"></i>
+
+          <input type="number" id="copies" placeholder="Number of Copies"
+            class="w-full bg-black border border-zinc-700 rounded-2xl pl-14 pr-5 py-4 outline-none focus:border-yellow-400" />
+        </div>
+
+      </div>
+
+      <div class="mt-8">
+
+        <label for="file"
+          class="flex flex-col items-center justify-center w-full h-56 border-2 border-dashed border-yellow-500/40 rounded-3xl cursor-pointer bg-black hover:border-yellow-400 hover:bg-zinc-900 transition">
+
+          <div class="w-20 h-20 rounded-full bg-yellow-400/20 flex items-center justify-center mb-5">
+            <i data-lucide="upload-cloud" class="text-yellow-400 w-10 h-10"></i>
+          </div>
+
+          <p class="text-2xl font-bold text-yellow-400">Choose File</p>
+
+          <p class="text-gray-400 mt-2">PDF, DOCX, JPG, PNG Supported</p>
+
+          <input id="file" type="file" class="hidden" />
+
+        </label>
+
+        <div class="mt-5 bg-yellow-400/10 border border-yellow-400/20 rounded-2xl p-4 text-center">
+
+          <p class="text-sm text-gray-300 leading-7">
+
+            ⚠️ Due to WhatsApp limitations, photos or files are not sent automatically.
+
+            <br><br>
+
+            After clicking
+            <span class="text-yellow-400 font-semibold">
+              SEND THROUGH WHATSAPP
+            </span>
+
+            please attach your image/document manually in WhatsApp and send it to us.
+
+          </p>
+
+        </div>
+
+        <p id="selectedFileName" class="text-green-400 mt-4 text-center"></p>
+
+      </div>
+
+      <button onclick="sendToWhatsApp()"
+        class="w-full mt-8 bg-yellow-400 text-black py-4 rounded-2xl font-black text-lg hover:scale-[1.02] transition">
+        SEND THROUGH WHATSAPP
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- Working Hours -->
+  <section class="px-6 md:px-16 py-20 bg-zinc-950">
+
+    <div class="max-w-4xl mx-auto text-center">
+
+      <h3 class="text-4xl font-black text-yellow-400 mb-6">
+        WORKING HOURS
+      </h3>
+
+      <p class="text-gray-400 mb-10">
+        Visit us during our business hours for all printing and online services.
+      </p>
+
+      <div class="bg-zinc-900 border border-yellow-500/20 rounded-3xl p-8">
+
+        <div class="flex justify-between border-b border-zinc-700 py-4">
+          <span>Monday - Saturday</span>
+          <span class="text-yellow-400 font-bold">8:00 AM - 9:00 PM</span>
+        </div>
+
+        <div class="flex justify-between py-4">
+          <span>Sunday</span>
+          <span class="text-yellow-400 font-bold">8:00 AM - 9:30 PM</span>
+        </div>
+
+      </div>
+
+      <div class="mt-6 inline-block bg-green-500/20 text-green-400 px-5 py-2 rounded-full font-semibold">
+        🟢 Open Today
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- Location -->
+
+
+
+  <section class="px-6 md:px-16 py-20 bg-black">
+
+    <div class="max-w-5xl mx-auto">
+
+      <h3 class="text-4xl font-black text-yellow-400 mb-6 text-center">
+        FIND US
+      </h3>
+
+      <div class="rounded-3xl overflow-hidden border border-yellow-500/20">
+
+
+
+        <!-- Location Section -->
+
+
+
+
+        <section id="location" class="px-6 md:px-16 py-20 bg-black">
+
+          <div class="max-w-6xl mx-auto">
+
+
+
+            <div class="rounded-3xl overflow-hidden border border-yellow-500/20 shadow-xl">
+
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d289.11513498610014!2d80.24154305256158!3d12.852699178699083!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525b0dc274a831%3A0x807ddc072f4e84f7!2sCOPY%20Q%20XEROX!5e0!3m2!1sen!2sin!4v1780136813541!5m2!1sen!2sin"
+                width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy">
+              </iframe>
+
+            </div>
+
+            <div class="text-center mt-8">
+
+              <a href="https://maps.app.goo.gl/wgf2HmWqhcpKpWVm7" target="_blank"
+                class="inline-block bg-yellow-400 text-black px-8 py-4 rounded-2xl font-bold hover:scale-105 transition">
+
+                📍 Open in Google Maps
+
+              </a>
+
+            </div>
+
+          </div>
+
+          <div class="text-center mt-6 text-gray-400">
+            🕒 Open Daily | 📞 +91 78455 44001
+          </div>
+
+        </section>
+
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="px-6 md:px-16 py-20 bg-zinc-950">
+
+    <div class="max-w-5xl mx-auto">
+
+      <h3 class="text-4xl font-black text-yellow-400 mb-6">CONTACT US</h3>
+
+      <p class="text-gray-400 leading-8 text-lg">
+        COPY Q Xerox <br />
+        Kanathur, Chennai - 603112 <br />
+        Phone: +91 78455 44001 <br />
+        Email ID: copyqxerox@gmail.com
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-yellow-500/50 py-8 text-center text-gray-500 text-sm">
+    © 2026 COPY Q — Fast Prints. Smart Service.
+  </footer>
+
+  <!-- WhatsApp Floating -->
+  <a href="https://wa.me/917845544001" target="_blank"
+    class="fixed bottom-6 right-6 bg-green-500 w-16 h-16 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition">
+
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" class="w-9 h-9" />
+
+  </a>
+
+  <!-- JS -->
+
+  <script>
+
+    lucide.createIcons();
+
+    const fileInput = document.getElementById("file");
+    const fileNameText = document.getElementById("selectedFileName");
+
+    fileInput.addEventListener("change", function () {
+      if (this.files.length > 0) {
+        fileNameText.innerText = "Selected File: " + this.files[0].name;
+      }
+    });
+
+    function sendToWhatsApp() {
+
+      const name = document.getElementById("name").value;
+      const phone = document.getElementById("phone").value;
+      const service = document.getElementById("service").value;
+      const copies = document.getElementById("copies").value;
+
+      const fileName =
+        fileInput.files.length > 0
+          ? fileInput.files[0].name
+          : "No file selected";
+
+      const message = `Hello COPY Q 👋
+
+📌 New Order
+
+👤 Name: ${name}
+📞 Phone: ${phone}
+🛠 Service: ${service}
+📄 Copies: ${copies}
+📂 File: ${fileName}`;
+
+      window.open(
+        `https://wa.me/917845544001?text=${encodeURIComponent(message)}`,
+        "_blank"
+      );
+    }
+
+    /* Menu Functions */
+    function openMenu() {
+      const overlay = document.getElementById("overlay");
+      const box = document.getElementById("menuBox");
+
+      overlay.classList.remove("hidden");
+
+      setTimeout(() => {
+        box.style.transform = "translateY(0)";
+        lucide.createIcons(); // reload icons
+      }, 10);
+    }
+    function closeMenu() {
+      const overlay = document.getElementById("overlay");
+      const box = overlay.querySelector("div");
+
+      // play close animation
+      box.classList.remove("menu-animate");
+      box.classList.add("menu-close");
+
+      setTimeout(() => {
+        overlay.classList.add("hidden");
+        box.classList.remove("menu-close");
+      }, 150);
+    }
+
+
+
+    function openService(title, desc, details, type = "price") {
+
+      const modal = document.getElementById("serviceModal");
+      const box = document.getElementById("serviceBox");
+
+      modal.classList.remove("hidden");
+
+      box.classList.remove("popup-close");
+      box.classList.add("popup-open");
+
+      document.getElementById("modalTitle").innerText = title;
+      document.getElementById("modalDesc").innerText = desc;
+
+      let heading = "Services";
+
+      if (type === "service") {
+        heading = "Available Services";
+      }
+
+      document.getElementById("modalPrice").innerHTML = `
+    <h3 class="text-xl font-bold text-yellow-400 mb-4">
+      ${heading}
+    </h3>
+
+    ${details.map(item => `
+      <div class="bg-black border border-yellow-500/20 rounded-xl p-3 mb-3 text-white">
+        ${item}
+      </div>
+    `).join("")}
+  `;
+    }
+
+    function closeService() {
+
+      const modal = document.getElementById("serviceModal");
+      const box = document.getElementById("serviceBox");
+
+      box.classList.remove("popup-open");
+      box.classList.add("popup-close");
+
+      setTimeout(() => {
+        modal.classList.add("hidden");
+      }, 200);
+    }
+  </script>
+
+</body>
+
+</html>
